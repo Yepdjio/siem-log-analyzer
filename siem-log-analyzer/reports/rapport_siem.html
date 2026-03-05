@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Rapport SIEM — 05/03/2026 à 20:06:50</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #0D1117;
+    color: #E6EDF3;
+    padding: 24px;
+  }
+  .header {
+    background: linear-gradient(135deg, #1B4F8A, #0D2A4A);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+    border-left: 6px solid #4A9EFF;
+  }
+  .header h1 { font-size: 26px; color: #FFFFFF; margin-bottom: 6px; }
+  .header p  { color: #A0B8D0; font-size: 13px; }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .stat-card {
+    background: #161B22;
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+    border: 1px solid #30363D;
+  }
+  .stat-card .count { font-size: 32px; font-weight: bold; }
+  .stat-card .label { font-size: 12px; color: #8B949E; margin-top: 4px; }
+  .stat-card.critical .count { color: #FF4444; }
+  .stat-card.high     .count { color: #FF6B35; }
+  .stat-card.medium   .count { color: #FFD700; }
+  .stat-card.low      .count { color: #4CAF50; }
+  .stat-card.total    .count { color: #4A9EFF; }
+  .filters {
+    display: flex; gap: 10px; margin-bottom: 20px;
+  }
+  .filter-btn {
+    padding: 6px 16px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+  }
+  .filter-btn.all      { background: #4A9EFF; color: #fff; }
+  .filter-btn.critical { background: #FF4444; color: #fff; }
+  .filter-btn.high     { background: #FF6B35; color: #fff; }
+  .filter-btn.medium   { background: #FFD700; color: #000; }
+  .filter-btn.low      { background: #4CAF50; color: #fff; }
+  .alert-card {
+    background: #161B22;
+    border: 1px solid #30363D;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+  .alert-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    font-weight: bold;
+  }
+  .alert-icon     { font-size: 20px; }
+  .alert-severity { font-size: 13px; padding: 2px 10px;
+                     border-radius: 12px; background: rgba(255,255,255,0.2); }
+  .alert-rule     { flex: 1; font-family: monospace; font-size: 13px; }
+  .alert-time     { font-size: 12px; opacity: 0.85; }
+  .alert-body     { padding: 16px; display: grid; gap: 10px; }
+  .alert-desc     { background: #0D1117; border-radius: 6px;
+                     padding: 10px; font-size: 14px; line-height: 1.5; }
+  .alert-meta     { display: flex; gap: 24px; font-size: 13px; color: #8B949E; }
+  .alert-remediation {
+    background: #0F2A1A;
+    border-left: 4px solid #4CAF50;
+    border-radius: 4px;
+    padding: 10px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #A8D5B5;
+  }
+  .alert-raw {
+    background: #0D1117;
+    border-radius: 4px;
+    padding: 8px 12px;
+    font-size: 12px;
+    color: #8B949E;
+  }
+  .alert-raw code { font-family: monospace; word-break: break-all; }
+  .hidden { display: none; }
+  .footer {
+    text-align: center;
+    color: #8B949E;
+    font-size: 12px;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid #30363D;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🛡️ Rapport d'Analyse SIEM</h1>
+  <p>📂 Fichier : <strong>logs/auth.log</strong> &nbsp;|&nbsp;
+     📊 Événements : <strong>38</strong> &nbsp;|&nbsp;
+     🕐 Généré le : <strong>05/03/2026 à 20:06:50</strong></p>
+</div>
+
+<div class="stats">
+  <div class="stat-card total">
+    <div class="count">11</div>
+    <div class="label">Total alertes</div>
+  </div>
+  <div class="stat-card critical">
+    <div class="count">3</div>
+    <div class="label">🚨 CRITICAL</div>
+  </div>
+  <div class="stat-card high">
+    <div class="count">4</div>
+    <div class="label">🔴 HIGH</div>
+  </div>
+  <div class="stat-card medium">
+    <div class="count">3</div>
+    <div class="label">🟡 MEDIUM</div>
+  </div>
+  <div class="stat-card low">
+    <div class="count">1</div>
+    <div class="label">🟢 LOW</div>
+  </div>
+</div>
+
+<div class="filters">
+  <button class="filter-btn all"      onclick="filterAlerts('all')">Toutes (11)</button>
+  <button class="filter-btn critical" onclick="filterAlerts('CRITICAL')">CRITICAL (3)</button>
+  <button class="filter-btn high"     onclick="filterAlerts('HIGH')">HIGH (4)</button>
+  <button class="filter-btn medium"   onclick="filterAlerts('MEDIUM')">MEDIUM (3)</button>
+  <button class="filter-btn low"      onclick="filterAlerts('LOW')">LOW (1)</button>
+</div>
+
+
+        <div class="alert-card" data-severity="HIGH">
+            <div class="alert-header" style="background:#B94A00; color:#FFFFFF">
+                <span class="alert-icon">🔴</span>
+                <span class="alert-severity">HIGH</span>
+                <span class="alert-rule">BRUTE_FORCE_SSH</span>
+                <span class="alert-time">2026-03-05 08:15:07</span>
+            </div>
+            <div class="alert-body">
+                <div class="alert-desc">
+                    <strong>📋 Description :</strong><br>Brute force SSH détecté — 5 tentatives échouées pour 'root' depuis 203.0.113.42
+                </div>
+                <div class="alert-meta">
+                    <span><strong>🌐 IP Source :</strong> 203.0.113.42</span>
+                    <span><strong>👤 Utilisateur :</strong> root</span>
+                </div>
+                <div class="alert-remediation">
+                    <strong>🛠 Remédiation :</strong><br>Bloquer l'IP 203.0.113.42 via firewall (iptables -A INPUT -s 203.0.113.42 -j DROP). Désactiver l'authentification par mot de passe SSH (PasswordAuthentication no).
+                </div>
+                <div class="alert-raw">
+                    <strong>📄 Log brut :</strong><br><code>2026-03-05 08:15:07 WARN  sshd[1244]: Failed password for root from 203.0.113.42 port 4525</code>
+                </div>
+            </div>
+        </div>
+        <div class="alert-card" data-severity="HIGH">
+            <div class="alert-header" style="background:#B94A00; color:#FFFFFF">
+                <span class="alert-icon">🔴</span>
+                <span class="alert-severity">HIGH</span>
+                <span class="alert-rule">BRUTE_FORCE_SSH</span>
+                <span class="alert-time">2026-03-05 09:00:04</span>
+            </div>
+            <div class="alert-body">
+                <div class="alert-desc">
+                    <strong>📋 Description :</strong><br>Brute force SSH détecté — 5 tentatives échouées pour 'admin' depuis 198.51.100.7
+                </div>
+                <div class="alert-meta">
+                    <span><strong>🌐 IP Source :</strong> 198.51.100.7</span>
+                    <span><strong>👤 Utilisateur :</strong> admin</span>
+                </div>
+                <div class="alert-remediation">
+                    <strong>🛠 Remédiation :</strong><br>Bloquer l'IP 198.51.100.7 via firewall (iptables -A INPUT -s 198.51.100.7 -j DROP). Désactiver l'authentification par mot de passe SSH (PasswordAuthentication no).
+                </div>
+                <div class="alert-raw">
+                    <strong>📄 Log brut :</strong><br><code>2026-03-05 09:00:04 WARN  sshd[1264]: Failed password for admin from 198.51.100.7 port 8826</code>
+                </div>
+            </div>
+        </div>
+        <div class="alert-card" data-severity="HIGH">
+            <div class="alert-header" style="background:#B94A00; color:#FFFFFF">
+                <span class="alert-icon">🔴</span>
+                <span class="alert-severity">HIGH</span>
+                <span class="alert-rule">SUDO_ROOT_ESCALATION</span>
+                <span class="alert-time">2026-03-05 09:05:45</span>
+            </div>
+            <div class="alert-body">
+                <div class="alert-desc">
+                    <strong>📋 Description :</strong><br>Élévation de privilèges sudo → root par 'alice' — commande : /bin/bash
+                </div>
+                <div class="alert-meta">
+                    <span><strong>🌐 IP Source :</strong> localhost</span>
+                    <span><strong>👤 Utilisateur :</strong> alice</span>
+                </div>
+                <div class="alert-remediation">
+                    <strong>🛠 Remédiation :</strong><br>Vérifier que cette élévation est légitime. Restreindre les commandes sudo autorisées dans /etc/sudoers.
+                </div>
+                <div class="alert-raw">
+                    <strong>📄 Log brut :</strong><br><code>2026-03-05 09:05:45 INFO  sudo[1270]: alice : TTY=pts/0 ; PWD=/home/alice ; USER=root ; COMMAND=/bin/bash</code>
+                </div>
+            </div>
+        </div>
+        <div class="alert-card" data-severity="CRITICAL">
+            <div class="alert-header" style="background:#7B0000; color:#FFFFFF">
+                <span class="alert-icon">🚨</span>
+                <span class="alert-severity">CRITICAL</span>
+                <span class="alert-rule">ROOT_LOGIN_SUCCESS</span>
+                <span class="alert-time">2026-03-05 11:45:00</span>
+            </div>
+            <div class="alert-body">
+                <div class="alert-desc">
+                    <strong>📋 Description :</strong><br>Connexion ROOT réussie depuis 203.0.113.42 — accès administrateur non autorisé
+                </div>
+                <div class="alert-meta">
+                    <span><strong>🌐 IP Source :</strong> 203.0.113.42</span>
+                    <span><strong>👤 Utilisateur :</strong> root</span>
+                </div>
+                <div class="alert-remediation">
+                    <strong>🛠 Remédiation :</strong><br>Désactiver la connexion root via SSH (PermitRootLogin no). Auditer immédiatement les actions effectuées par ce compte. Vérifier si l'IP est connue.
+                </div>
+                <div class="alert-raw">
+                    <strong>📄 Log brut :</strong><br><code>2026-03-05 11:45:00 CRIT  sshd[1310]: Accepted password for root from 203.0.113.42 port 4599</code>
+                </div>
+            </div>
+        </div>
+        <div class="alert-card" data-severity="LOW">
+            <div class="alert-header" style="background:#1A5C2A; color:#FFFFFF">
+                <span class="alert-icon">🟢</span>
+                <span class="alert-severity">LOW</span>
+                <span class="alert-rule">SUDO_ROOT_ESCALATION</span>
+                <span class="alert-time">2026-03-05 12:00:00</span>
+            </div>
+            <div class="alert-body">
+                <div class="alert-desc">
+                    <strong>📋 Description :</strong><br>Élévation de privilèges sudo → root par 'bob' — commande : /usr/bin/apt
+                </div>
+                <div class="alert-meta">
+                    <span><strong>🌐 IP Source :</strong> localhost</span>
+                    <span><strong>👤 Utilisateur :</strong> bob</span>
+                </div>
+                <div class="alert-remediation">
+                    <strong>🛠 Remédiation :</strong><br>Vérifier que cette élévation est légitime. Restreindre les commandes sudo autorisées dans /etc/sudoers.
+                </div>
+                <div class="alert-raw">
+                    <strong>📄 Log brut :</strong><br><code>2026-03-05 12:00:00 INFO  sudo[1320]: bob : TTY=pts/1 ; PWD=/home/bob ; USER=root ; COMMAND=/usr/bin/apt</code>
+                </div>
+            </div>
+        </div>
+        <div class="alert-card" data-severity="HIGH">
+            <div class="alert-header" style="background:#B94A00; color:#FFFFFF">
+                <span class="alert-icon">🔴</span>
+                <span class="alert-severity">HIGH</span>
+                <span class="alert-rule">BRUTE_FORCE_SSH</span>
+                <span class="alert-time">2026-03-05 13:30:04</span>
+            </div>
+            <div class="alert-body">
+                <div class="alert-desc">
+                    <strong>📋 Description :</strong><br>Brute force SSH détecté — 5 tentatives échouées pour 'oracle' depuis 45.33.32.156
+                </div>
+                <div class="alert-meta">
+                    <span><strong>🌐 IP Source :</strong> 45.33.32.156</span>
+                    <span><strong>👤 Utilisateur :</strong> oracle</span>
+                </div>
+                <div class="alert-remediation">
+                    <strong>🛠 Remédiation :</strong><br>Bloquer l'IP 45.33.32.156 via firewall (iptables -A INPUT -s 45.33.32.156 -j DROP). Désactiver l'authentification par mot de passe SSH (PasswordAuthentication no).
+                </div>
+                <div class="alert-raw">
+                    <strong>📄 Log brut :</strong><br><code>2026-03-05 13:30:04 WARN  sshd[1334]: Failed password for oracle from 45.33.32.156 port 9995</code>
+                </div>
+            </div>
+        </div>
+        <div class="alert-card" data-severity="CRITICAL">
+            <div class="alert-header" style="background:#7B0000; color:#FFFFFF">
+                <span class="alert-icon">🚨</span>
+                <span class="alert-severity">CRITICAL</span>
+                <span class="alert-rule">BRUTE_FORCE_SSH_CRITICAL</span>
+                <span class="alert-time">2026-03-05 13:30:07</span>
+            </div>
+            <div class="alert-body">
+                <div class="alert-desc">
+                    <strong>📋 Description :</strong><br>Brute force SSH massif — 8 tentatives pour 'oracle' depuis 45.33.32.156
+                </div>
+                <div class="alert-meta">
+                    <span><strong>🌐 IP Source :</strong> 45.33.32.156</span>
+                    <span><strong>👤 Utilisateur :</strong> oracle</span>
+                </div>
+                <div class="alert-remediation">
+                    <strong>🛠 Remédiation :</strong><br>ACTION IMMÉDIATE : Bloquer 45.33.32.156 en entrée/sortie. Vérifier si une connexion a réussi depuis cette IP. Activer MFA.
+                </div>
+                <div class="alert-raw">
+                    <strong>📄 Log brut :</strong><br><code>2026-03-05 13:30:07 WARN  sshd[1337]: Failed password for oracle from 45.33.32.156 port 9992</code>
+                </div>
+            </div>
+        </div>
+        <div class="alert-card" data-severity="CRITICAL">
+            <div class="alert-header" style="background:#7B0000; color:#FFFFFF">
+                <span class="alert-icon">🚨</span>
+                <span class="alert-severity">CRITICAL</span>
+                <span class="alert-rule">SYN_FLOOD_DETECTED</span>
+                <span class="alert-time">2026-03-05 15:22:00</span>
+            </div>
+            <div class="alert-body">
+                <div class="alert-desc">
+                    <strong>📋 Description :</strong><br>Possible attaque DoS/SYN Flood détectée depuis 203.0.113.99
+                </div>
+                <div class="alert-meta">
+                    <span><strong>🌐 IP Source :</strong> 203.0.113.99</span>
+                    <span><strong>👤 Utilisateur :</strong> N/A</span>
+                </div>
+                <div class="alert-remediation">
+                    <strong>🛠 Remédiation :</strong><br>Activer SYN cookies (sysctl net.ipv4.tcp_syncookies=1). Limiter les connexions depuis 203.0.113.99 via firewall. Contacter l'opérateur réseau si l'attaque persiste.
+                </div>
+                <div class="alert-raw">
+                    <strong>📄 Log brut :</strong><br><code>2026-03-05 15:22:00 CRIT  kernel[1360]: Possible SYN flood on port 80 from 203.0.113.99</code>
+                </div>
+            </div>
+        </div>
+        <div class="alert-card" data-severity="MEDIUM">
+            <div class="alert-header" style="background:#7A6000; color:#FFFFFF">
+                <span class="alert-icon">🟡</span>
+                <span class="alert-severity">MEDIUM</span>
+                <span class="alert-rule">INVALID_USER_ATTEMPT</span>
+                <span class="alert-time">2026-03-05 16:30:00</span>
+            </div>
+            <div class="alert-body">
+                <div class="alert-desc">
+                    <strong>📋 Description :</strong><br>Tentative de connexion avec un utilisateur inexistant 'hacker' depuis 185.220.101.5
+                </div>
+                <div class="alert-meta">
+                    <span><strong>🌐 IP Source :</strong> 185.220.101.5</span>
+                    <span><strong>👤 Utilisateur :</strong> hacker</span>
+                </div>
+                <div class="alert-remediation">
+                    <strong>🛠 Remédiation :</strong><br>Surveiller les prochaines tentatives depuis 185.220.101.5. Envisager un blocage temporaire si la fréquence augmente.
+                </div>
+                <div class="alert-raw">
+                    <strong>📄 Log brut :</strong><br><code>2026-03-05 16:30:00 WARN  sshd[1380]: Invalid user hacker from 185.220.101.5 port 31337</code>
+                </div>
+            </div>
+        </div>
+        <div class="alert-card" data-severity="MEDIUM">
+            <div class="alert-header" style="background:#7A6000; color:#FFFFFF">
+                <span class="alert-icon">🟡</span>
+                <span class="alert-severity">MEDIUM</span>
+                <span class="alert-rule">INVALID_USER_ATTEMPT</span>
+                <span class="alert-time">2026-03-05 16:30:01</span>
+            </div>
+            <div class="alert-body">
+                <div class="alert-desc">
+                    <strong>📋 Description :</strong><br>Tentative de connexion avec un utilisateur inexistant 'hacker' depuis 185.220.101.5
+                </div>
+                <div class="alert-meta">
+                    <span><strong>🌐 IP Source :</strong> 185.220.101.5</span>
+                    <span><strong>👤 Utilisateur :</strong> hacker</span>
+                </div>
+                <div class="alert-remediation">
+                    <strong>🛠 Remédiation :</strong><br>Surveiller les prochaines tentatives depuis 185.220.101.5. Envisager un blocage temporaire si la fréquence augmente.
+                </div>
+                <div class="alert-raw">
+                    <strong>📄 Log brut :</strong><br><code>2026-03-05 16:30:01 WARN  sshd[1381]: Invalid user hacker from 185.220.101.5 port 31338</code>
+                </div>
+            </div>
+        </div>
+        <div class="alert-card" data-severity="MEDIUM">
+            <div class="alert-header" style="background:#7A6000; color:#FFFFFF">
+                <span class="alert-icon">🟡</span>
+                <span class="alert-severity">MEDIUM</span>
+                <span class="alert-rule">INVALID_USER_ATTEMPT</span>
+                <span class="alert-time">2026-03-05 16:30:02</span>
+            </div>
+            <div class="alert-body">
+                <div class="alert-desc">
+                    <strong>📋 Description :</strong><br>Tentative de connexion avec un utilisateur inexistant 'hacker' depuis 185.220.101.5
+                </div>
+                <div class="alert-meta">
+                    <span><strong>🌐 IP Source :</strong> 185.220.101.5</span>
+                    <span><strong>👤 Utilisateur :</strong> hacker</span>
+                </div>
+                <div class="alert-remediation">
+                    <strong>🛠 Remédiation :</strong><br>Surveiller les prochaines tentatives depuis 185.220.101.5. Envisager un blocage temporaire si la fréquence augmente.
+                </div>
+                <div class="alert-raw">
+                    <strong>📄 Log brut :</strong><br><code>2026-03-05 16:30:02 WARN  sshd[1382]: Invalid user hacker from 185.220.101.5 port 31339</code>
+                </div>
+            </div>
+        </div>
+
+<div class="footer">
+  SIEM Log Analyzer — Ariane Sephora YEPDJIO TAGNE &nbsp;|&nbsp;
+  Master 1 Cybersécurité, ECE Paris &nbsp;|&nbsp;
+  github.com/ArianeSephora
+</div>
+
+<script>
+function filterAlerts(severity) {
+  document.querySelectorAll('.alert-card').forEach(card => {
+    if (severity === 'all' || card.dataset.severity === severity) {
+      card.classList.remove('hidden');
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+}
+</script>
+</body>
+</html>

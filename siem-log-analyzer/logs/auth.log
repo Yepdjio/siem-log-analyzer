@@ -1,0 +1,38 @@
+2026-03-05 08:01:12 INFO  sshd[1234]: Accepted password for alice from 192.168.1.10 port 22
+2026-03-05 08:02:45 INFO  sshd[1235]: Accepted password for bob from 192.168.1.15 port 22
+2026-03-05 08:15:03 WARN  sshd[1240]: Failed password for root from 203.0.113.42 port 4521
+2026-03-05 08:15:04 WARN  sshd[1241]: Failed password for root from 203.0.113.42 port 4522
+2026-03-05 08:15:05 WARN  sshd[1242]: Failed password for root from 203.0.113.42 port 4523
+2026-03-05 08:15:06 WARN  sshd[1243]: Failed password for root from 203.0.113.42 port 4524
+2026-03-05 08:15:07 WARN  sshd[1244]: Failed password for root from 203.0.113.42 port 4525
+2026-03-05 08:15:08 WARN  sshd[1245]: Failed password for root from 203.0.113.42 port 4526
+2026-03-05 08:20:11 INFO  sshd[1250]: Accepted password for alice from 192.168.1.10 port 22
+2026-03-05 09:00:00 WARN  sshd[1260]: Failed password for admin from 198.51.100.7 port 8822
+2026-03-05 09:00:01 WARN  sshd[1261]: Failed password for admin from 198.51.100.7 port 8823
+2026-03-05 09:00:02 WARN  sshd[1262]: Failed password for admin from 198.51.100.7 port 8824
+2026-03-05 09:00:03 WARN  sshd[1263]: Failed password for admin from 198.51.100.7 port 8825
+2026-03-05 09:00:04 WARN  sshd[1264]: Failed password for admin from 198.51.100.7 port 8826
+2026-03-05 09:05:45 INFO  sudo[1270]: alice : TTY=pts/0 ; PWD=/home/alice ; USER=root ; COMMAND=/bin/bash
+2026-03-05 09:10:22 INFO  sshd[1280]: Accepted password for charlie from 10.0.0.5 port 22
+2026-03-05 10:30:00 WARN  sshd[1290]: Failed password for guest from 172.16.0.99 port 1234
+2026-03-05 10:30:01 WARN  sshd[1291]: Failed password for guest from 172.16.0.99 port 1235
+2026-03-05 10:30:02 WARN  sshd[1292]: Failed password for guest from 172.16.0.99 port 1236
+2026-03-05 11:00:00 INFO  sshd[1300]: Accepted password for alice from 192.168.1.10 port 22
+2026-03-05 11:45:00 CRIT  sshd[1310]: Accepted password for root from 203.0.113.42 port 4599
+2026-03-05 12:00:00 INFO  sudo[1320]: bob : TTY=pts/1 ; PWD=/home/bob ; USER=root ; COMMAND=/usr/bin/apt
+2026-03-05 13:30:00 WARN  sshd[1330]: Failed password for oracle from 45.33.32.156 port 9999
+2026-03-05 13:30:01 WARN  sshd[1331]: Failed password for oracle from 45.33.32.156 port 9998
+2026-03-05 13:30:02 WARN  sshd[1332]: Failed password for oracle from 45.33.32.156 port 9997
+2026-03-05 13:30:03 WARN  sshd[1333]: Failed password for oracle from 45.33.32.156 port 9996
+2026-03-05 13:30:04 WARN  sshd[1334]: Failed password for oracle from 45.33.32.156 port 9995
+2026-03-05 13:30:05 WARN  sshd[1335]: Failed password for oracle from 45.33.32.156 port 9994
+2026-03-05 13:30:06 WARN  sshd[1336]: Failed password for oracle from 45.33.32.156 port 9993
+2026-03-05 13:30:07 WARN  sshd[1337]: Failed password for oracle from 45.33.32.156 port 9992
+2026-03-05 13:30:08 WARN  sshd[1338]: Failed password for oracle from 45.33.32.156 port 9991
+2026-03-05 13:30:09 WARN  sshd[1339]: Failed password for oracle from 45.33.32.156 port 9990
+2026-03-05 14:00:00 INFO  sshd[1350]: Accepted password for charlie from 10.0.0.5 port 22
+2026-03-05 15:22:00 CRIT  kernel[1360]: Possible SYN flood on port 80 from 203.0.113.99
+2026-03-05 16:00:00 INFO  sshd[1370]: Accepted password for alice from 192.168.1.10 port 22
+2026-03-05 16:30:00 WARN  sshd[1380]: Invalid user hacker from 185.220.101.5 port 31337
+2026-03-05 16:30:01 WARN  sshd[1381]: Invalid user hacker from 185.220.101.5 port 31338
+2026-03-05 16:30:02 WARN  sshd[1382]: Invalid user hacker from 185.220.101.5 port 31339
